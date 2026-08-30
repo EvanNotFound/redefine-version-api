@@ -1,9 +1,25 @@
 import { kv } from "@vercel/kv";
 import { NextResponse } from "next/server";
+import {
+  toLegacyVersionInfo,
+  VERSION_SNAPSHOT_KEY,
+  VersionSnapshot,
+} from "@/lib/version-tracker";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: Request, res: Response) {
+// DEPRECATED: use /api/v3/info. This endpoint preserves the wrapped v2 format.
+export async function GET() {
+  const snapshot = await kv.get<VersionSnapshot>(VERSION_SNAPSHOT_KEY);
+
+  if (snapshot) {
+    return NextResponse.json({
+      status: "success",
+      data: toLegacyVersionInfo(snapshot),
+      message: "Successfully fetched redefine version info.",
+    });
+  }
+
   const [
     npmVersion,
     staticfileCDN,
