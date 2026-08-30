@@ -11,7 +11,6 @@ export const CDN_IDS = [
   "staticfile",
   "bootcdn",
   "zstatic",
-  "sustech",
   "cdnjs",
   "npmMirror",
 ] as const;
@@ -41,7 +40,6 @@ export interface LegacyVersionInfo {
   staticfileCDN: boolean;
   bootCDN: boolean;
   zstaticCDN: boolean;
-  sustechCDN: boolean;
   cdnjsCDN: boolean;
   npmMirrorCDN: boolean;
 }
@@ -78,10 +76,6 @@ const providers: Provider[] = [
   {
     id: "zstatic",
     url: "https://s4.zstatic.net/ajax/libs/hexo-theme-redefine/{version}/js/main.js",
-  },
-  {
-    id: "sustech",
-    url: "https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/hexo-theme-redefine/{version}/js/main.js",
   },
   {
     id: "npmMirror",
@@ -376,7 +370,6 @@ export function toLegacyVersionInfo(
     staticfileCDN: isCurrent("staticfile"),
     bootCDN: isCurrent("bootcdn"),
     zstaticCDN: isCurrent("zstatic"),
-    sustechCDN: isCurrent("sustech"),
     cdnjsCDN: isCurrent("cdnjs"),
     npmMirrorCDN: isCurrent("npmMirror"),
   };

@@ -25,7 +25,6 @@ export async function GET() {
     staticfileCDN,
     bootCDN,
     zstaticCDN,
-    sustechCDN,
     cdnjsCDN,
     npmMirrorCDN,
   ] = await Promise.all([
@@ -33,7 +32,6 @@ export async function GET() {
     kv.get("staticfileCDN"),
     kv.get("bootCDN"),
     kv.get("zstaticCDN"),
-    kv.get("sustechCDN"),
     kv.get("cdnjsCDN"),
     kv.get("npmMirrorCDN"),
   ]);
@@ -45,7 +43,6 @@ export async function GET() {
       staticfileCDN,
       bootCDN,
       zstaticCDN,
-      sustechCDN,
       cdnjsCDN,
       npmMirrorCDN,
     },
